@@ -1,7 +1,6 @@
 import type { AstroIntegration } from 'astro'
 import process from 'node:process'
 import react from '@astrojs/react'
-import compress from '@playform/compress'
 import tailwindcss from '@tailwindcss/vite'
 
 import { defineConfig, fontProviders } from 'astro/config'
@@ -60,7 +59,6 @@ export default defineConfig({
   },
   integrations: [
     react(),
-    compress(),
   ],
   redirects: config.page?.redirects ?? {},
 })
