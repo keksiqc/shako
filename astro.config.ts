@@ -1,12 +1,25 @@
+import type { AstroIntegration } from 'astro'
+import process from 'node:process'
 import react from '@astrojs/react'
 import compress from '@playform/compress'
 import tailwindcss from '@tailwindcss/vite'
-import { defineConfig, fontProviders } from 'astro/config'
 
+import { defineConfig, fontProviders } from 'astro/config'
 import config from './shako.config'
+
+let output: 'static' | 'server' = 'static'
+let adapter: AstroIntegration | undefined
+if (process.env.SHAKO_SERVER === 'true') {
+  output = 'server'
+  adapter = (await import('@astrojs/node')).default({
+    mode: 'standalone',
+  })
+}
 
 // https://astro.build/config
 export default defineConfig({
+  output,
+  adapter,
   fonts: [
     {
       name: 'Geist',

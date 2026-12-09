@@ -5,6 +5,7 @@ FROM base AS builder
 # Add build arguments
 ARG NODE_ENV=production
 ENV NODE_ENV=${NODE_ENV}
+ENV SHAKO_SERVER=true
 
 WORKDIR /tmp/build
 
@@ -21,9 +22,6 @@ COPY shako.config.ts ./
 COPY astro.config.ts ./
 COPY tsconfig.json ./
 
-# Set node adapter
-RUN bun run astro add node -y
-
 # Build the application
 RUN bun run build
 
@@ -31,7 +29,7 @@ RUN bun run build
 FROM base AS runner
 
 WORKDIR /app
-COPY --from=builder /tmp/build/dist ./dist
+COPY --from=builder /tmp/build/dist /app
 
 ENV NODE_ENV=production
 ENV HOST=0.0.0.0
@@ -42,4 +40,4 @@ EXPOSE 3000
 USER bun
 
 ENTRYPOINT ["bun"]
-CMD ["run", "./dist/server/entry.mjs"]
+CMD ["run", "/app/server/entry.mjs"]
