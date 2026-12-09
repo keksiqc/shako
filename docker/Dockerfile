@@ -6,6 +6,7 @@ FROM base AS builder
 ARG NODE_ENV=production
 ENV NODE_ENV=${NODE_ENV}
 ENV SHAKO_SERVER=true
+ENV TINYHOOKS=0
 
 WORKDIR /tmp/build
 
