@@ -1,5 +1,5 @@
 # Build stage
-FROM oven/bun:1.4-alpine AS base
+FROM oven/bun:1.5-alpine@sha256:7e147893b5d516a55e86dddb9e2613c9ff255533f43d88ae870f5fc86e897645 AS base
 
 FROM base AS builder
 # Add build arguments
