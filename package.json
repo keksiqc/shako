@@ -33,7 +33,7 @@
     "use-lanyard": "^2.0.0"
   },
   "devDependencies": {
-    "@antfu/eslint-config": "10.0.0",
+    "@antfu/eslint-config": "11.0.0",
     "@astrojs/check": "0.9.12",
     "@astrojs/node": "11.2.2",
     "@astrojs/ts-plugin": "1.11.1",
