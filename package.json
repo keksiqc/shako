@@ -21,7 +21,7 @@
     "@iconify-json/simple-icons": "^1.2.106",
     "@iconify/react": "^6.0.5",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "7.5.3",
+    "astro": "7.5.5",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "lucide-react": "^1.89.0",
